@@ -238,6 +238,31 @@
   height: 6px;
 }
 
+.video-call-button {
+  margin-left: auto;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e8e5ff;
+  border-radius: 10px;
+  background: #f5f3ff;
+  color: #5e50cf;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.video-call-button:hover:not(:disabled) {
+  background: #ece9ff;
+}
+
+.video-call-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .message-list {
   flex: 1;
   overflow-y: auto;
@@ -464,6 +489,166 @@
   margin: -15px 30px 18px;
 }
 
+.call-overlay {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgb(24 23 43 / 68%);
+}
+
+.call-dialog {
+  width: min(100%, 760px);
+  overflow: hidden;
+  border: 1px solid #ececf3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 24%);
+}
+
+.call-dialog-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #ececf3;
+}
+
+.call-dialog-header .eyebrow {
+  margin: 0 0 5px;
+}
+
+.call-dialog-header h2 {
+  margin: 0;
+  color: #29283f;
+  font-size: 18px;
+}
+
+.call-status {
+  color: #8178cc;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.call-status.connected {
+  color: #26976d;
+}
+
+.video-stage {
+  position: relative;
+  min-height: 300px;
+  aspect-ratio: 16 / 9;
+  background: #201f2b;
+}
+
+.remote-video {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.remote-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remote-video p {
+  position: absolute;
+  color: #dedde8;
+  font-size: 14px;
+}
+
+.local-video {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(24%, 180px);
+  aspect-ratio: 4 / 3;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 12px;
+  background: #383746;
+  object-fit: cover;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 24%);
+}
+
+.incoming-call {
+  min-height: 300px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.incoming-call-avatar {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eeebff;
+  color: #6656d8;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.incoming-call p {
+  margin: 0;
+  color: #55546a;
+}
+
+.call-actions {
+  padding: 18px 24px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-top: 1px solid #ececf3;
+}
+
+.call-action-button {
+  min-width: 100px;
+  padding: 10px 16px;
+  border: 1px solid #e6e5ee;
+  border-radius: 10px;
+  background: #fff;
+  color: #4b4a60;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.call-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.call-action-button.accept-call {
+  border-color: #27ae78;
+  background: #27ae78;
+  color: #fff;
+}
+
+.call-action-button.end-call {
+  border-color: #dc5364;
+  background: #dc5364;
+  color: #fff;
+}
+
+.call-action-button.disabled-control {
+  border-color: #e6e5ee;
+  background: #f2f1f5;
+  color: #777588;
+}
+
 @media (max-width: 640px) {
   .topbar {
     height: 62px;
@@ -511,7 +696,14 @@
 
   .conversation-header {
     min-height: 68px;
-    padding: 0 15px;
+    padding: 0 12px;
+    gap: 9px;
+  }
+
+  .video-call-button {
+    padding: 9px 10px;
+    gap: 5px;
+    font-size: 11px;
   }
 
   .message-list {
@@ -528,6 +720,36 @@
 
   .current-user {
     font-size: 12px;
+  }
+
+  .call-overlay {
+    padding: 12px;
+  }
+
+  .call-dialog {
+    border-radius: 15px;
+  }
+
+  .call-dialog-header {
+    padding: 16px;
+  }
+
+  .video-stage {
+    min-height: 220px;
+  }
+
+  .incoming-call {
+    min-height: 240px;
+  }
+
+  .call-actions {
+    padding: 14px 10px;
+    gap: 7px;
+  }
+
+  .call-action-button {
+    min-width: 0;
+    padding: 10px 12px;
   }
 
   .login-card {

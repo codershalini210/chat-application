@@ -58,6 +58,21 @@ io.on('connection', (socket) => {
     const username = socket.data.username;
     socket.join(`user:${username}`);
 
+    const relayCallEvent = (eventName, data, payloadName) => {
+        if (
+            !data ||
+            typeof data.to !== 'string' ||
+            data.to === username ||
+            !users.some((user) => user.username === data.to)
+        ) {
+            return;
+        }
+
+        const payload = { from: username };
+        if (payloadName) payload[payloadName] = data[payloadName];
+        io.to(`user:${data.to}`).emit(eventName, payload);
+    };
+
     socket.on('send_message', (data) => {
         if (
             !data ||
@@ -76,6 +91,35 @@ io.on('connection', (socket) => {
             to: data.to,
             message: data.message.trim()
         });
+    });
+
+    socket.on('call_offer', (data) => {
+        if (!data || !data.offer || data.offer.type !== 'offer' || typeof data.offer.sdp !== 'string') {
+            return;
+        }
+        relayCallEvent('call_offer', data, 'offer');
+    });
+
+    socket.on('call_answer', (data) => {
+        if (!data || !data.answer || data.answer.type !== 'answer' || typeof data.answer.sdp !== 'string') {
+            return;
+        }
+        relayCallEvent('call_answer', data, 'answer');
+    });
+
+    socket.on('call_ice_candidate', (data) => {
+        if (!data || !data.candidate || typeof data.candidate !== 'object') {
+            return;
+        }
+        relayCallEvent('call_ice_candidate', data, 'candidate');
+    });
+
+    socket.on('call_decline', (data) => {
+        relayCallEvent('call_decline', data);
+    });
+
+    socket.on('call_end', (data) => {
+        relayCallEvent('call_end', data);
     });
 });
 
